@@ -1,8 +1,15 @@
 ### Address Mismatch
-To list users with mismatched SIP and SMTP addresses, run the following:
+To list users whose SIP address does not matched their primary SMTP address, run the following:
 ```
 Get-CsAdUser | Where-Object {($_.WindowsEmailAddress -and $_.SipAddress) -and ($_.WindowsEmailAddress -ne ($_.SipAddress -replace 'sip:',''))} | Select-Object DisplayName,WindowsEmailAddress,@{Expression={$_.sipaddress -replace 'sip:'};label='SipAddress'}
 ```
+
+### AD Disabled
+To list users that are enabled for Skype4B, but disabled in Active Directory, run the following:
+```
+Get-CsAdUser -ResultSize Unlimited | Where-Object {$_.UserAccountControl -match "AccountDisabled" -and $_.Enabled -eq $true} | Select-Object Name,Enabled,SipAddress
+```
+
 ### adminCount greater than 0
 To list users with an adminCount greater than 0, run the following:
 ```
