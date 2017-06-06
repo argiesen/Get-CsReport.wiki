@@ -11,6 +11,8 @@ Get-CsAdUser -ResultSize Unlimited | Where-Object {$_.UserAccountControl -match 
 ```
 
 ### adminCount greater than 0
+adminCount is a AD user property that gets set to 1 by AdminSDHolder when a user is a member of a privileged AD group. This process includes disabling security inheritance on the user which results in modifications from the Skype4B Control Panel failing with an "access denied". See [here](http://windowsitpro.com/active-directory/advanced-active-directory-security) for more information about this process.
+
 To list users with an adminCount greater than 0, run the following:
 ```
 Get-AdUser -Filter {adminCount -gt 0} -Properties adminCount -ResultSetSize $null | foreach {Get-CsUser $_.SamAccountName -ErrorAction SilentlyContinue} | Format-Table DisplayName,SipAddress
