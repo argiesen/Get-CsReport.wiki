@@ -1,7 +1,15 @@
 ### Address Mismatch
+By default, a mismatch between a users SIP and SMTP addresses will cause Outlook integration to not function. 
+
+[SIP Address Doesn’t Match Email Address](https://ucgeek.co/2014/03/sip-address-doesnt-match-email-address/)
+
 To list users whose SIP address does not matched their primary SMTP address, run the following:
 ```
 Get-CsAdUser | Where-Object {($_.WindowsEmailAddress -and $_.SipAddress) -and ($_.WindowsEmailAddress -ne ($_.SipAddress -replace 'sip:',''))} | Select-Object DisplayName,WindowsEmailAddress,@{Expression={$_.sipaddress -replace 'sip:'};label='SipAddress'}
+```
+Resolve the issue by disabling the Email Comparison Check:
+```
+Set-CsClientPolicy -DisableEmailComparisonCheck $true
 ```
 
 ### AD Disabled
