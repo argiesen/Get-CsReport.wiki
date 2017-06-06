@@ -13,6 +13,8 @@ Set-CsClientPolicy -DisableEmailComparisonCheck $true
 ```
 
 ### AD Disabled
+See [Revoke Lync Client Certificates – Why should you do it AND what to watch out for](https://ucryan.com/2015/06/26/revoke-lync-client-certificates-why-should-you-do-it-and-what-to-watch-out-for/).
+
 To list users that are enabled for Skype4B, but disabled in Active Directory, run the following:
 ```
 Get-CsAdUser -ResultSize Unlimited | Where-Object {$_.UserAccountControl -match "AccountDisabled" -and $_.Enabled -eq $true} | Select-Object Name,Enabled,SipAddress
