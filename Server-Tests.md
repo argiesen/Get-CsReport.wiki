@@ -1,4 +1,4 @@
-### CMS replication not up-to-date
+### CMS replica not up-to-date
 Central Management Store (CMS) replication is critical to the health of your environment. The CMS contains your topology, configurations, and policies. For more information about the CMS see [these](http://lyncdude.com/2014/09/26/simple-understanding-of-lync-cms/index.html) [articles](http://masteringlync.com/2016/02/24/cms-changes-in-skype-for-business-2015/).
 
 For Edge servers failing to replicate, see [Troubleshooting Lync Edge Server Replication](http://www.gecko-studio.co.uk/troubleshooting-lync-edge-server-replication/). For all other server types, see [Troubleshooting CMS Replication](https://ocsguy.com/2011/09/07/troubleshooting-cms-replication/).
