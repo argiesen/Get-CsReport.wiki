@@ -1,7 +1,7 @@
 ### CMS replica not up-to-date
 Central Management Store (CMS) replication is critical to the health of your environment. The CMS contains your topology, configurations, and policies. For more information about the CMS see [these](http://lyncdude.com/2014/09/26/simple-understanding-of-lync-cms/index.html) [articles](http://masteringlync.com/2016/02/24/cms-changes-in-skype-for-business-2015/).
 
-For Edge servers failing to replicate, see [Troubleshooting Lync Edge Server Replication](http://www.gecko-studio.co.uk/troubleshooting-lync-edge-server-replication/). For all other server types, see [Troubleshooting CMS Replication](https://ocsguy.com/2011/09/07/troubleshooting-cms-replication/).
+See [Troubleshooting Lync Edge Server Replication](http://www.gecko-studio.co.uk/troubleshooting-lync-edge-server-replication/) and [Troubleshooting CMS Replication](https://ocsguy.com/2011/09/07/troubleshooting-cms-replication/).
 
 ### Sockets equal to cores/Cores less than 4
 Each Skype for Business Server has a local SQL Express instance. Due to [limitations](https://msdn.microsoft.com/en-us/library/ms143760(v=sql.120).aspx) in SQL Express there are important considerations regarding CPU configuration in a virtual environment. SQL Express is limited to the lesser of 1 sockets or 4 cores, as such the CPU configuration should leverage cores per socket to achieve a minimum of 4 cores available to SQL Express.
