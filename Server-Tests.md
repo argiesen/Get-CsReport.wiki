@@ -14,3 +14,8 @@ The documentation below is from VMware, but neither this issue or the guidance t
 * [Setting the number of cores per CPU in a virtual machine](https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1010184)
 * [Virtual Machine vCPU and vNUMA Rightsizing – Rules of Thumb](https://blogs.vmware.com/performance/2017/03/virtual-machine-vcpu-and-vnuma-rightsizing-rules-of-thumb.html)
 * [Virtualizing Microsoft Skype for Business Server on VMware vSphere](http://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/solutions/business-critical-apps/exchange/vmware-skype-for-business-on-vmware-vsphere-best-practices-guide.pdf)
+
+### adminCount greater than 0
+adminCount is an AD attribute that gets set to 1 by AdminSDHolder when a computer is a member of a privileged AD group. This process includes disabling security inheritance on the computer which can result in configuration changes not being applied to Skype4B servers failing with an "access denied". See [here](http://windowsitpro.com/active-directory/advanced-active-directory-security) for more information about this process.
+
+To list Skype4B servers with an adminCount greater than 0, run the following:
