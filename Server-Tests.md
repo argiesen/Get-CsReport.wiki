@@ -19,3 +19,6 @@ The documentation below is from VMware, but neither this issue or the guidance t
 adminCount is an AD attribute that gets set to 1 by AdminSDHolder when a computer is a member of a privileged AD group. This process includes disabling security inheritance on the computer which can result in configuration changes not being applied to Skype4B servers failing with an "access denied". See [here](http://windowsitpro.com/active-directory/advanced-active-directory-security) for more information about this process.
 
 To list Skype4B servers with an adminCount greater than 0, run the following:
+```
+Get-ADComputer -Filter {adminCount -gt 0} -Properties adminCount | Format-Table DNSHostName,Enabled,DistinguishedName,adminCount
+```
