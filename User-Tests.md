@@ -34,4 +34,4 @@ To list Skype4B groups with adminCount greater than 0, run the following:
 Get-ADGroup -Filter {adminCount -gt 0} -Properties adminCount -ResultSetSize $null | where Name -match "^CS|^RTC"
 ```
 
-To resolve remove these groups and users from the privileged AD group(s) and clear the adminCount attribute.
+To resolve remove these groups and users from the privileged AD group(s) and clear the adminCount attribute on each object.
