@@ -52,7 +52,7 @@ When more than 100 certificates are in the Trusted Root Certificate Store this c
 Get-ChildItem cert:\LocalMachine\root | Measure-Object
 ```
 
-More Information
-[LyncMD: Troubleshooting Lync Server 2010 when a Remote Sign-In Fails Due to Certificate-Related Issues](https://blogs.technet.microsoft.com/nexthop/2013/05/23/lyncmd-troubleshooting-lync-server-2010-when-a-remote-sign-in-fails-due-to-certificate-related-issues/)
-[Failed TLS connection between unified communications peers generates an Schannel warning](https://support.microsoft.com/en-us/help/2464556/failed-tls-connection-between-unified-communications-peers-generates-a)
-[SSL/TLS communication problems after you install KB 931125](https://support.microsoft.com/en-us/help/2801679/ssl-tls-communication-problems-after-you-install-kb-931125)
+**Additional resources:**
+* [LyncMD: Troubleshooting Lync Server 2010 when a Remote Sign-In Fails Due to Certificate-Related Issues](https://blogs.technet.microsoft.com/nexthop/2013/05/23/lyncmd-troubleshooting-lync-server-2010-when-a-remote-sign-in-fails-due-to-certificate-related-issues/)
+* [Failed TLS connection between unified communications peers generates an Schannel warning](https://support.microsoft.com/en-us/help/2464556/failed-tls-connection-between-unified-communications-peers-generates-a)
+* [SSL/TLS communication problems after you install KB 931125](https://support.microsoft.com/en-us/help/2801679/ssl-tls-communication-problems-after-you-install-kb-931125)
