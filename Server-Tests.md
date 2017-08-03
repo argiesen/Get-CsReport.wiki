@@ -28,3 +28,19 @@ Get-ADComputer -Filter {adminCount -gt 0} -Properties adminCount | Format-Table 
 ```
 
 To resolve remove these computers from the privileged AD group(s) and clear the adminCount attribute on each object.
+
+### Non-root certificates in Trusted Root Certificate Store
+Having non-root CA certificates in the Trusted Root Certificate Store on Windows Server 2012 or 2012 R2 will cause the Lync Server 2013 and Skype for Business Server 2015 Front-End service to fail to start. See [KB2795828](https://support.microsoft.com/en-us/kb/2795828) for more information.
+
+To list non-root certificates in the Trusted Root Certificate Store, run the following:
+```
+Get-Childitem cert:\LocalMachine\root -Recurse | Where-Object {$_.Issuer -ne $_.Subject} | Select Issuer, Subject, Thumbprint | fl
+```
+
+### Duplicates in Trusted Root Certificate Store
+Duplicate root certificates can cause issues with establishing the correct certificate chain.
+
+To list duplicate certificates in the Trusted Root Certificate Store, run the following:
+```
+Get-Childitem cert:\LocalMachine\root | Group-Object -Property Thumbprint | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select FriendlyName, Issuer, Subject, Thumbprint | fl
+```
