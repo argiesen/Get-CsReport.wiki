@@ -44,3 +44,15 @@ To list duplicate certificates in the Trusted Root Certificate Store, run the fo
 ```
 Get-Childitem cert:\LocalMachine\root | Group-Object -Property Thumbprint | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select FriendlyName, Issuer, Subject, Thumbprint | fl
 ```
+
+### More than 100 certificates in Trusted Root Certificate Store
+When more than 100 certificates are in the Trusted Root Certificate Store this can cause TLS negotiation to fail due to a size limitation in SChannel of 16KB.
+
+```
+Get-ChildItem cert:\LocalMachine\root | Measure-Object
+```
+
+More Information
+[LyncMD: Troubleshooting Lync Server 2010 when a Remote Sign-In Fails Due to Certificate-Related Issues](https://blogs.technet.microsoft.com/nexthop/2013/05/23/lyncmd-troubleshooting-lync-server-2010-when-a-remote-sign-in-fails-due-to-certificate-related-issues/)
+[Failed TLS connection between unified communications peers generates an Schannel warning](https://support.microsoft.com/en-us/help/2464556/failed-tls-connection-between-unified-communications-peers-generates-a)
+[SSL/TLS communication problems after you install KB 931125](https://support.microsoft.com/en-us/help/2801679/ssl-tls-communication-problems-after-you-install-kb-931125)
