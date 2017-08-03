@@ -34,7 +34,7 @@ Having non-root CA certificates in the Trusted Root Certificate Store on Windows
 
 To list non-root certificates in the Trusted Root Certificate Store, run the following:
 ```
-Get-Childitem cert:\LocalMachine\root -Recurse | Where-Object {$_.Issuer -ne $_.Subject} | Select Issuer, Subject, Thumbprint | fl
+Get-ChildItem cert:\LocalMachine\root -Recurse | Where-Object {$_.Issuer -ne $_.Subject} | Select-Object Issuer, Subject, Thumbprint | Format-List
 ```
 
 ### Duplicates in Trusted Root Certificate Store
@@ -42,7 +42,7 @@ Duplicate root certificates can cause issues with establishing the correct certi
 
 To list duplicate certificates in the Trusted Root Certificate Store, run the following:
 ```
-Get-Childitem cert:\LocalMachine\root | Group-Object -Property Thumbprint | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select FriendlyName, Issuer, Subject, Thumbprint | fl
+Get-ChildItem cert:\LocalMachine\root | Group-Object -Property Thumbprint | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select-Object FriendlyName, Issuer, Subject, Thumbprint | Format-List
 ```
 
 ### More than 100 certificates in Trusted Root Certificate Store
@@ -56,3 +56,11 @@ Get-ChildItem cert:\LocalMachine\root | Measure-Object
 * [LyncMD: Troubleshooting Lync Server 2010 when a Remote Sign-In Fails Due to Certificate-Related Issues](https://blogs.technet.microsoft.com/nexthop/2013/05/23/lyncmd-troubleshooting-lync-server-2010-when-a-remote-sign-in-fails-due-to-certificate-related-issues/)
 * [Failed TLS connection between unified communications peers generates an Schannel warning](https://support.microsoft.com/en-us/help/2464556/failed-tls-connection-between-unified-communications-peers-generates-a)
 * [SSL/TLS communication problems after you install KB 931125](https://support.microsoft.com/en-us/help/2801679/ssl-tls-communication-problems-after-you-install-kb-931125)
+
+### Duplicate Friendly Name
+It is a requirement for Lync Server and Skype for Business Server that each certificate in the computer store have a unique friendly name.
+
+List certificates with a duplicate friendly name:
+```
+Get-Childitem cert:\LocalMachine\my | Group-Object -Property FriendlyName | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select-Object FriendlyName, Issuer, Subject, Thumbprint | Format-List
+```
