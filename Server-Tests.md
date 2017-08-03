@@ -58,9 +58,9 @@ Get-ChildItem cert:\LocalMachine\root | Measure-Object
 * [SSL/TLS communication problems after you install KB 931125](https://support.microsoft.com/en-us/help/2801679/ssl-tls-communication-problems-after-you-install-kb-931125)
 
 ### Duplicate Friendly Name
-It is a requirement for Lync Server and Skype for Business Server that each certificate in the computer store have a unique friendly name.
+It is a requirement for Lync Server and Skype for Business Server that each certificate in the computer store have a unique friendly name. See the certificate requirements for [2013](https://technet.microsoft.com/en-us/library/gg398094(v=ocs.15).aspx) and [2015](https://technet.microsoft.com/en-us/library/dn933910.aspx#Anchor_2).
 
-List certificates with a duplicate friendly name:
+To list certificates with duplicate friendly names, run the following:
 ```
 Get-Childitem cert:\LocalMachine\my | Group-Object -Property FriendlyName | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Select-Object FriendlyName, Issuer, Subject, Thumbprint | Format-List
 ```
